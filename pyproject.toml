@@ -1,0 +1,80 @@
+[project]
+name = "agentic-graph-exploration"
+version = "1.0.0"
+description = "Agent that explores a graph of documents, with an interactive viewer."
+readme = "README.md"
+requires-python = "==3.14.*"
+authors = [{ name = "Marek Nevole", email = "nevole.marek@gmail.com" }]
+dependencies = [
+  "fastapi",
+  "networkx",
+  "numpy",
+  "pywebview",
+  "openai",
+  "pydantic-ai",
+  "python-dotenv",
+  "sentence-transformers",
+  "sse-starlette",
+  "uvicorn",
+]
+
+[project.scripts]
+age = "agentic_graph_exploration.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "pytest-asyncio",
+  "pytest-httpx",
+  "ruff",
+  "ty",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentic_graph_exploration"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+lint.select = [
+    "E",      # pycodestyle errors
+    "F",      # Pyflakes
+    "N",      # pep8-naming
+    "W",      # pycodestyle warnings
+    "PLE",    # pylint errors
+    "PLC",    # pylint conventions
+    "I001",   # isort - unsorted imports
+    "ANN",    # flake8-annotations
+    "UP",     # pyupgrade
+    "PTH",    # flake8-use-pathlib
+    "PT",     # flake8-pytest
+    "ERA",    # eradicate - commented out code
+    "T20",    # flake8-print
+]
+lint.ignore = [
+    "ANN002",  # Missing type annotation for *args
+    "ANN003"   # Missing type annotation for **kwargs
+]
+src = ["src"]
+
+[tool.ruff.format]
+quote-style = "single"
+line-ending = "lf"
+indent-style = "space"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["E402", "F401"]
+"cli.py" = ["T201", "PLC0415"]
+"embeddings.py" = ["PLC0415", "ANN401"]
+"src/agentic_graph_exploration/server.py" = ["E501"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.uv]
+required-version = ">=0.9.0"
